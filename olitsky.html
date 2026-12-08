@@ -1,0 +1,1152 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <!-- Required meta tags -->
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="color-scheme" content="dark light">
+  <meta name="theme-color" content="">
+  <script>
+    // If `prefers-color-scheme` is not supported, fall back to dark mode.
+    // In this case, dark.css will be downloaded with `highest` priority.
+    if (window.matchMedia('(prefers-color-scheme: dark)').media === 'not all') {
+      document.documentElement.style.display = 'none';
+      document.head.insertAdjacentHTML(
+        'beforeend',
+        '<link rel="stylesheet" href="assets/css/dark.css" onload="document.documentElement.style.display = \'\'">',
+      );
+    }
+  </script>
+  <!--
+  Conditionally either load the light or the dark stylesheet. The matching file
+  will be downloaded with `highest`, the non-matching file with `lowest`
+  priority. If the browser doesn't support `prefers-color-scheme`, the media
+  query is unknown and the files are downloaded with `lowest` priority (but
+  above I already force `highest` priority for my default light experience).
+-->
+  <link rel="stylesheet" href="assets/css/dark.css" media="(prefers-color-scheme: dark)" />
+  <link rel="stylesheet" href="assets/css/light.css" media="(prefers-color-scheme: light)" />
+  <!-- Bootstrap CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/css/bootstrap.min.css" integrity="sha384-B0vP5xmATw1+K9KRQjQERJvTumQW0nPEzvF6L/Z6nronJ3oUOFUFpCjEUQouq2+l" crossorigin="anonymous">
+  <link rel="stylesheet" href="assets/css/global.css">
+  <link rel="stylesheet" href="assets/css/umg.css">
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
+<link rel="icon" type="image/png" href="images/favicon.png">
+<title>Olitsky Resource Guide | Amanda Cotumaccio</title>
+<style>
+
+/* =========================
+   GENERAL STYLING
+========================= */
+
+:root {
+  --background: #F4F2ED;
+  --text: #2A2930;
+  --muted: #605F5F;
+  --accent: #664A8C;
+  --line: #DAD5DF;
+  --white: #FFFFFF;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font-family: 'Urbanist', sans-serif;
+}
+
+h1, h2, h3 {
+  font-family: 'Figtree', sans-serif;
+}
+
+.case-container {
+  width: 90%;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+
+/* =========================
+   PROJECT HEADER
+========================= */
+
+.case-header {
+  padding: 3% 0 20px;
+}
+
+.case-header h1 {
+  font-size: clamp(36px, 4vw, 52px);
+  line-height: 1.15;
+}
+
+.case-subtitle {
+  font-size: 20px;
+  line-height: 1.7;
+  color: var(--muted);
+  margin-top: 15px;
+}
+
+
+/* =========================
+   SITE BANNER
+   Wide homepage screenshot that fades into the page, with the
+   "view site" button sitting on the banner itself.
+========================= */
+
+.site-banner-section {
+  padding: 10px 0 0;
+}
+
+.site-banner {
+  position: relative;
+  margin-bottom: 60px;
+}
+
+/* Slightly wider than the other pages' 21 / 9 so the banner ends
+   where the screenshot's hero ends, before the site's white
+   "Browse by need" section */
+.site-banner-img {
+  display: block;
+  position: relative;
+  aspect-ratio: 2.8 / 1;
+  border-radius: 18px 18px 0 0;
+  overflow: hidden;
+  background: #111;
+}
+
+.site-banner-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top;
+  transition: transform .5s ease;
+}
+
+a.site-banner-img:hover img {
+  transform: scale(1.02);
+}
+
+/* Fade the bottom of the screenshot into the page background */
+.site-banner-img::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to bottom,
+    rgba(244, 242, 237, 0) 45%,
+    rgba(244, 242, 237, .85) 82%,
+    var(--background) 100%
+  );
+  pointer-events: none;
+}
+
+/* Button + label pinned to the bottom-left of the banner */
+.site-banner-actions {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 16px;
+  z-index: 1;
+}
+
+.site-banner-actions .btn-pill {
+  padding: 0.7rem 1.6rem;
+  font-size: 1rem;
+  background: var(--accent);
+  color: var(--white);
+}
+
+.site-banner-actions .btn-pill:hover,
+.site-banner-actions .btn-pill:focus-visible {
+  background: #4E3670;
+  color: var(--white);
+}
+
+.site-banner-actions .btn-pill:focus-visible {
+  outline: 3px solid #765a94;
+  outline-offset: 3px;
+}
+
+/* Secondary (outlined) pill. The border is an inset shadow so it
+   adds no height and both buttons stay the same size. */
+.site-banner-actions .btn-pill--outline {
+  background: transparent;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.site-banner-actions .btn-pill--outline:hover,
+.site-banner-actions .btn-pill--outline:focus-visible {
+  background: #EFEAF6;
+  color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.site-banner-label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--accent);
+}
+
+@media (max-width: 760px) {
+  .site-banner-img {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+
+/* =========================
+   PROJECT METADATA
+========================= */
+
+.case-details {
+  /* ROLE starts at the subtitle's left edge, TOOLS ends at its
+     right edge, remaining space is shared evenly between items */
+  display: flex;
+  justify-content: space-between;
+  gap: 25px;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 65px;
+}
+
+.case-details span {
+  display: block;
+  font-family: 'Figtree', sans-serif;
+  font-size: 15px;
+  letter-spacing: 0.08em;
+  color: var(--accent);
+  margin-bottom: 8px;
+  font-weight: 600;
+}
+
+.case-details > div {
+  text-align: left;
+}
+
+
+/* =========================
+   CASE STUDY SECTIONS
+========================= */
+
+/* Heading sits at the left edge (under ROLE); content starts
+   where PROJECT PARTNER starts. --company-x is measured by the
+   script at the bottom of the page; 25% is the fallback. */
+.case-section {
+  display: grid;
+  grid-template-columns: var(--company-x, 25%) minmax(0, 1fr);
+  padding: 42px 0;
+  border-top: 1px solid var(--line);
+}
+
+/* close the block with a matching line under DELIVERABLE */
+.case-section.is-last {
+  border-bottom: 1px solid var(--line);
+}
+
+.case-section > h2 {
+  grid-column: 1;
+  padding-right: 20px;
+}
+
+.case-section > .case-content {
+  grid-column: 2;
+}
+
+.case-section h2 {
+  /* matches .case-details span */
+  margin-top: 0;
+  margin-right: 0;
+  font-family: 'Figtree', sans-serif;
+  font-size: 17px;
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent);
+  text-align: left;
+  display: block;
+  margin-bottom: 8px;
+  letter-spacing: 0.08em;
+}
+
+.case-content {
+  max-width: 680px;
+}
+
+.case-content p {
+  margin: 0 0 20px;
+  font-size: 17px;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--muted);
+}
+
+.case-content p:last-child {
+  margin-bottom: 0;
+}
+
+
+/* =========================
+   CASE STUDY CARDS
+   Same white card as the Last Dinner Party showcase
+========================= */
+
+.showcase {
+  margin: 65px 0 90px;
+  padding: 35px;
+  background: var(--white);
+  border: 1px solid #E0DEE0;
+  border-radius: 20px;
+}
+
+.showcase h2 {
+  font-size: 28px;
+  font-weight: 600;
+  text-align: left;
+  margin: 0 0 10px;
+}
+
+.showcase-description {
+  margin: 0 0 30px;
+  font-size: 16px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Side-by-side screenshots (same grid as the button comparison) */
+
+.button-comparison {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 25px;
+  margin-bottom: 35px;
+}
+
+/* One screenshot per row, for images that need the full card width */
+.button-comparison.is-stacked {
+  grid-template-columns: 1fr;
+}
+
+.button-example {
+  min-width: 0;
+}
+
+.button-example h3,
+.button-example h4 {
+  font-size: 17px;
+  font-weight: 600;
+  text-align: left;
+  margin: 0 0 12px;
+}
+
+/* Screenshot frame (same as the Tye Tribbett footer screenshots) */
+
+.button-example figure {
+  margin: 0;
+  padding: 15px;
+  border-radius: 12px;
+  background: #F4F2ED;
+}
+
+.button-example figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+}
+
+/* Side-by-side screenshots share one shape so each pair lines up
+   evenly; the top of each screenshot stays visible. Set
+   --shot-ratio on a row to give that row a different shape. */
+
+.button-comparison:not(.is-stacked):not(.is-centered) .button-example figure img {
+  aspect-ratio: var(--shot-ratio, 4 / 3);
+  object-fit: cover;
+  object-position: top;
+}
+
+/* Shows the whole screenshot instead of cropping it (for images
+   much wider or taller than the rest of their row) */
+.button-comparison .button-example figure img.shot-contain {
+  object-fit: contain;
+  background: var(--white);
+}
+
+/* Side-by-side screenshots of different shapes: each keeps its own
+   aspect ratio and is centered in an equal-height frame */
+.button-comparison.is-centered {
+  margin-bottom: 0;
+}
+
+.button-comparison.is-centered .button-example {
+  display: flex;
+  flex-direction: column;
+}
+
+.button-comparison.is-centered figure {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.button-comparison.is-centered figure img {
+  width: auto;
+  max-width: 100%;
+}
+
+/* Caption under a screenshot */
+.shot-caption {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+/* Design rationale / implementation details */
+
+.implementation-note {
+  border-top: 1px solid var(--line);
+  padding-top: 25px;
+}
+
+.implementation-note h3 {
+  margin: 0 0 12px;
+  font-size: 19px;
+  text-align: left;
+}
+
+.implementation-note p {
+  font-size: 16px;
+  line-height: 1.75;
+  color: var(--muted);
+  margin: 0;
+}
+
+code {
+  background: #EFEAF6;
+  padding: 2px 6px;
+  border-radius: 5px;
+  color: var(--accent);
+}
+
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 760px) {
+
+  .case-header {
+    padding-top: 45px;
+  }
+
+  .case-section {
+    grid-template-columns: 1fr;
+    gap: 15px;
+    padding: 30px 0;
+  }
+
+  .case-section > h2,
+  .case-section > .case-content {
+    grid-column: 1;
+    padding-right: 0;
+  }
+
+  .case-details {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 20px;
+    row-gap: 30px;
+    width: 100%;
+    margin-bottom: 45px;
+  }
+
+  .case-details > div {
+    width: 100%;
+    justify-self: stretch;
+    text-align: left;
+  }
+
+  .case-details span,
+  .case-details p {
+    text-align: left;
+  }
+
+  .button-comparison {
+    grid-template-columns: 1fr;
+  }
+
+  .showcase {
+    padding: 22px;
+  }
+}
+
+@media (max-width: 480px) {
+
+  .case-details {
+    grid-template-columns: 1fr;
+  }
+
+  .case-content p {
+    font-size: 16px;
+  }
+}
+
+</style>
+</head>
+
+
+<body>
+
+    <!-- =========================
+         NAVIGATION
+    ========================= -->
+    
+    <header class="sticky-top">
+    
+      <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+    
+        <!-- Name on left -->
+        <a class="navbar-brand" href="index.html">
+          <span class="brand-circle" aria-hidden="true"></span>
+          Amanda Cotumaccio
+        </a>
+    
+        <!-- Hamburger menu -->
+        <button
+          class="navbar-toggler"
+          type="button"
+          data-toggle="collapse"
+          data-target="#navbarNav"
+          aria-controls="navbarNav"
+          aria-expanded="false"
+          aria-label="Toggle navigation">
+    
+          <span class="navbar-toggler-icon"></span>
+    
+        </button>
+    
+        <!-- Navigation links -->
+        <div class="collapse navbar-collapse" id="navbarNav">
+    
+          <ul class="navbar-nav">
+    
+            <li class="nav-item">
+              <a class="nav-link" href="projects.html">
+                <span style="font-family: 'dm-sans', sans-serif;">Projects</span>
+              </a>
+            </li>
+    
+            <li class="nav-item">
+              <a class="nav-link" href="about.html">
+                <span style="font-family: 'dm-sans', sans-serif;">About</span>
+              </a>
+            </li>
+    
+            <li class="nav-item">
+              <a
+                href="Amanda Cotumaccio Resume Fall 2026.pdf"
+                class="nav-link"
+                target="_blank"
+                rel="noopener noreferrer">
+    
+                <span style="font-family: 'dm-sans', sans-serif;">Resume ↗&#xfe0e;</span>
+    
+              </a>
+            </li>
+    
+          </ul>
+    
+          <!-- LinkedIn -->
+          <div class="navbar-icons">
+    
+            <a
+              href="https://www.linkedin.com/in/amanda-cotumaccio-709603236/"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn">
+    
+              <img
+                src="images/linkedin.png"
+                class="linkedin-icon"
+                alt="">
+    
+              <span class="linkedin-text" style="font-family: 'dm-sans', sans-serif;">
+                LinkedIn ↗&#xfe0e;
+              </span>
+    
+            </a>
+    
+          </div>
+    
+        </div>
+    
+      </nav>
+    
+    </header>
+    
+    
+    <!-- =========================
+         PROJECT HEADER
+    ========================= -->
+    
+    <section class="case-header">
+      <div class="case-container">
+    
+        <h1 style="text-align:left">Olitsky Resource Guide</h1>
+    
+        <p class="case-subtitle">
+          Designing and developing an accessible, needs-based
+          resource guide to help neurodivergent students at
+          Carnegie Mellon University discover, understand,
+          and access campus resources.
+        </p>
+    
+      </div>
+</section>
+
+
+<!-- =========================
+     SITE BANNER
+========================= -->
+
+<section class="site-banner-section"
+  aria-label="Olitsky Resource Guide website preview">
+
+  <div class="case-container">
+
+    <div class="site-banner">
+
+      <a class="site-banner-img"
+         href="https://olitsky-nd-resource-guide.github.io/website/"
+         target="_blank" rel="noopener noreferrer"
+         aria-label="Open the Olitsky Resource Guide in a new tab">
+        <img src="images/Olitsky-homepage.png"
+             alt="Student Help Guide homepage with a search bar and a Browse by need section of six support categories">
+      </a>
+
+      <div class="site-banner-actions">
+        <a href="https://olitsky-nd-resource-guide.github.io/website/" class="btn-pill" target="_blank" rel="noopener noreferrer">
+          View site ↗
+        </a>
+        <!-- GitHub repository URL -->
+        <a href="https://github.com/olitsky-nd-resource-guide/website" class="btn-pill btn-pill--outline" target="_blank" rel="noopener noreferrer">
+          View code ↗
+        </a>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+
+<!-- =========================
+     PROJECT INFORMATION
+========================= -->
+
+<main class="case-container">
+
+  <div class="case-details">
+
+    <div class="case-details-section">
+      <span>ROLE</span>
+      <p>Front-End Developer<br>&amp; UX Designer</p>
+    </div>
+
+    <div class="case-details-section">
+      <span>PROJECT PARTNER</span>
+      <p>Olitsky Family Foundation<br>Career Readiness Program</p>
+    </div>
+
+    <div class="case-details-section">
+      <span>TIMELINE</span>
+      <p>Fall 2026</p>
+    </div>
+
+    <div class="case-details-section">
+      <span>TOOLS</span>
+      <p>Figma, HTML, CSS,<br>JavaScript, Bootstrap</p>
+    </div>
+
+  </div>
+
+
+  <!-- BACKGROUND -->
+
+  <section class="case-section">
+
+    <h2>BACKGROUND</h2>
+
+    <div class="case-content">
+
+      <p>
+        As part of my Introduction to Accessibility course at
+        Carnegie Mellon University, my team partnered with the
+        Olitsky Family Foundation Career Readiness Program to
+        design and develop a resource guide that addresses
+        barriers neurodivergent students may encounter when
+        seeking campus support.
+      </p>
+
+      <p>
+        The project focused on making campus resources easier
+        to discover, understand, and access.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- CHALLENGE -->
+
+  <section class="case-section">
+
+    <h2>CHALLENGE</h2>
+
+    <div class="case-content">
+
+      <p>
+        Campus resources are often scattered across multiple
+        university websites and organized by department rather
+        than by students' individual needs.
+      </p>
+
+      <p>
+        Students may struggle to determine which resources are
+        relevant to them, how to access them, and what to expect
+        when seeking support.
+      </p>
+
+      <p>
+        Our challenge was to centralize this information while
+        designing an accessible interface that reduces cognitive
+        load and minimizes uncertainty throughout the resource
+        discovery process.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- SOLUTION -->
+
+  <section class="case-section">
+
+    <h2>SOLUTION</h2>
+
+    <div class="case-content">
+
+      <p>
+        Design and develop a centralized resource guide
+        organized around students' needs rather than
+        university departments.
+      </p>
+
+      <p>
+        Provide multiple ways to discover resources, including
+        needs-based browsing, search functionality, category
+        filters, and a guided resource selection feature.
+      </p>
+
+      <p>
+        Create consistent resource pages with concise
+        descriptions, step-by-step instructions, contact
+        information, and clear expectations to help students
+        feel more confident when accessing support.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- MY CONTRIBUTION -->
+
+  <section class="case-section">
+
+    <h2>MY CONTRIBUTION</h2>
+
+    <div class="case-content">
+
+      <p>
+        Served as a front-end developer on a five-person team,
+        contributing to the design and development of a
+        functional, responsive website using HTML, CSS,
+        JavaScript, and Bootstrap.
+      </p>
+
+      <p>
+        Translated Figma designs into interactive web pages,
+        developing reusable interface components and
+        maintaining consistent styling, navigation, and visual
+        hierarchy throughout the website.
+      </p>
+
+      <p>
+        Incorporated accessibility considerations into the
+        implementation, including semantic HTML, descriptive
+        alternative text, logical heading structures, keyboard
+        navigation, and visible focus states.
+      </p>
+
+      <p>
+        Contributed to the iterative design process by refining
+        the website based on usability testing findings and
+        feedback from our project partner.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- DELIVERABLE -->
+
+  <section class="case-section is-last">
+
+    <h2>DELIVERABLE</h2>
+
+    <div class="case-content">
+
+      <p>
+        Developed a functional resource guide alongside
+        technical documentation to support future maintenance,
+        content updates, and expansion by our project partner.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- =========================
+       CASE STUDY CARDS
+       To add a screenshot, replace a placeholder <div> with
+       <img src="images/YOUR-FILE.png" alt="Describe the screenshot">
+  ========================= -->
+
+  <!-- 1. NEEDS-BASED RESOURCE DISCOVERY -->
+
+  <section class="showcase">
+
+    <h2>Needs-Based Resource Discovery</h2>
+
+    <p class="showcase-description">
+      Rather than requiring students to know which university
+      department provides a particular service, the website
+      organizes resources based on the type of support students
+      are seeking.
+    </p>
+
+    <div class="button-comparison" style="--shot-ratio: 2794 / 1710;">
+
+      <div class="button-example">
+        <h3>Homepage - Browse by Need</h3>
+        <figure>
+          <img class="shot-contain" src="images/Browse-by-need.png"
+               alt="Browse by need section with six categories, such as Classes and studying and Feelings, stress and mental health, each with an example of what a student might say">
+        </figure>
+      </div>
+
+      <div class="button-example">
+        <h3>All Resources - Category Filters</h3>
+        <figure>
+          <img src="images/all-resources.png"
+               alt="Browse by need page with tabs for each category, filters for one-on-one, group, virtual, and in person, and resource cards with bookmark and See next steps buttons">
+        </figure>
+      </div>
+
+    </div>
+
+    <div class="implementation-note">
+
+      <h3>Design Rationale</h3>
+
+      <p>
+        Organizing resources around students' needs reduces the
+        need to navigate unfamiliar university terminology and
+        helps students identify relevant services without needing
+        to know where to begin.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 2. REDUCING UNCERTAINTY & COGNITIVE LOAD -->
+
+  <section class="showcase">
+
+    <h2>Reducing Uncertainty &amp; Cognitive Load</h2>
+
+    <p class="showcase-description">
+      Individual resource pages follow a consistent structure that
+      helps students understand what a resource offers, how to
+      access it, and what to expect.
+    </p>
+
+    <div class="button-comparison is-stacked">
+
+      <div class="button-example">
+        <h3>What to Expect</h3>
+        <figure>
+          <img src="images/What-to-expect.png"
+               alt="What to expect section describing what happens before, during, and after meeting with the Office of Disability Resources">
+        </figure>
+      </div>
+
+      <div class="button-example">
+        <h3>Step-by-Step Instructions</h3>
+        <figure>
+          <img src="images/Step-by-step.png"
+               alt="How to start, step by step: six numbered steps for getting academic accommodations, each listing where it happens and what the student needs">
+        </figure>
+      </div>
+
+    </div>
+
+    <div class="implementation-note">
+
+      <h3>Design Rationale</h3>
+
+      <p>
+        Breaking complex processes into manageable steps and
+        communicating expectations before students access a
+        resource can help reduce uncertainty associated with
+        unfamiliar experiences.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 3. SUPPORTING INDEPENDENT RESOURCE ACCESS -->
+
+  <section class="showcase">
+
+    <h2>Supporting Independent Resource Access</h2>
+
+    <p class="showcase-description">
+      Interactive features provide additional support for students
+      who may be unsure which resource to pursue or how to
+      initiate contact.
+    </p>
+
+    <div class="button-comparison">
+
+      <div class="button-example">
+        <h3>Help Me Choose - Question 1</h3>
+        <figure>
+          <img src="images/Help-me-choose-1.png"
+               alt="Help me choose, question 1 of 2: What would you like help with right now? with six topic options, including Not sure yet">
+        </figure>
+      </div>
+
+      <div class="button-example">
+        <h3>Help Me Choose - Question 2</h3>
+        <figure>
+          <img src="images/Help-me-choose-2.png"
+               alt="Help me choose, question 2 of 2: What kind of help sounds good? with options to talk to one person, join a group, read on my own, or not sure">
+        </figure>
+      </div>
+
+    </div>
+
+    <div class="button-comparison">
+
+      <div class="button-example">
+        <h3>Copyable Email Template</h3>
+        <figure>
+          <img class="shot-contain" src="images/Email%20Template.png"
+               alt="Rather send an email? panel with Write this email and Copy message buttons above a pre-written email asking about academic accommodations">
+        </figure>
+      </div>
+
+      <div class="button-example">
+        <h3>Bookmarking</h3>
+        <figure>
+          <img src="images/Bookmarking.png"
+               alt="My Resources page showing two saved resources with bookmark icons, Compare checkboxes, and See next steps buttons">
+        </figure>
+      </div>
+
+    </div>
+
+    <div class="implementation-note">
+
+      <h3>Design Rationale</h3>
+
+      <p>
+        Providing guided resource selection, copyable email
+        templates, and the ability to save resources helps reduce
+        the number of decisions and tasks students need to
+        complete when seeking support.
+      </p>
+
+    </div>
+
+  </section>
+
+
+  <!-- 4. ACCESSIBILITY IN FRONT-END DEVELOPMENT -->
+
+  <section class="showcase">
+
+    <h2>Accessibility in Front-End Development</h2>
+
+    <p class="showcase-description">
+      Accessibility considerations were incorporated into the
+      website's underlying implementation rather than treated
+      exclusively as visual design decisions.
+    </p>
+
+    <div class="button-comparison is-stacked">
+
+      <div class="button-example">
+        <h3>Accessible Dynamic Components (JavaScript)</h3>
+        <figure>
+          <img src="images/code-1.png"
+               alt="JavaScript that creates a save button with type button, aria-pressed set to false, a bookmark icon, a visible Save label, and a screen-reader-only label with the resource title">
+        </figure>
+        <p class="shot-caption">
+          Dynamically generated resource cards include native buttons,
+          screen reader-specific text, and ARIA state attributes to
+          communicate the purpose and initial selection state of save
+          buttons.
+        </p>
+      </div>
+
+      <div class="button-example">
+        <h3>Visible Keyboard Focus Indicators (CSS)</h3>
+
+        <div class="button-comparison is-centered">
+
+          <div class="button-example">
+            <h4>CSS Implementation</h4>
+            <figure>
+              <img src="images/code-2.png"
+                   alt="CSS rule giving filter buttons a 3 pixel solid gold outline with a 3 pixel offset when they receive focus-visible">
+            </figure>
+          </div>
+
+          <div class="button-example">
+            <h4>Resulting Keyboard Focus State</h4>
+            <figure>
+              <img src="images/filter-button-focus-visible.png" width="246"
+                   alt="The Group filter button with a gold outline drawn around it, showing it has keyboard focus">
+            </figure>
+          </div>
+
+        </div>
+
+        <p class="shot-caption">
+          Implemented visible keyboard focus indicators using CSS
+          <code>:focus-visible</code> to help users identify which
+          interactive element has focus when navigating the website
+          with a keyboard.
+        </p>
+      </div>
+
+      <div class="button-example">
+        <h3>Accessible Bookmark Buttons (HTML)</h3>
+        <figure>
+          <img src="images/code-3.png"
+               alt="HTML for a bookmark button with aria-pressed, a descriptive aria-label, and an SVG icon hidden from screen readers">
+        </figure>
+        <p class="shot-caption">
+          Used descriptive ARIA labels, toggle state attributes, and
+          decorative icons hidden from assistive technologies to
+          support accessible bookmark interactions.
+        </p>
+      </div>
+
+    </div>
+
+    <div class="implementation-note">
+
+      <h3>Implementation Details</h3>
+
+      <p>
+        Beyond these components, the website uses semantic HTML,
+        consistent heading hierarchies, and descriptive alternative
+        text throughout, with reusable components that keep these
+        patterns consistent and easier to maintain.
+      </p>
+
+    </div>
+
+  </section>
+
+
+</main>
+
+
+<!-- =========================
+     FOOTER
+========================= -->
+
+<footer class="site-footer">
+  <div class="footer-container">
+
+    <!-- Contact section -->
+    <div class="footer-top">
+      <div class="footer-contact">
+        <h2>Let's connect.</h2>
+        <p>Interested in collaborating or just saying hello?</p>
+        <a href="mailto:amandalcot@gmail.com" class="footer-email">
+          Get in touch ↗
+        </a>
+      </div>
+
+    </div>
+
+    <!-- Bottom section -->
+    <div class="footer-bottom">
+      <p>© 2026 Amanda Cotumaccio</p>
+      <p>Designed &amp; built by me</p>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+  // Start case-section content where the COMPANY detail starts
+  (function () {
+    var details = document.querySelector('.case-details');
+    if (!details || details.children.length < 2) return;
+    function align() {
+      var x = details.children[1].getBoundingClientRect().left -
+              details.getBoundingClientRect().left;
+      document.documentElement.style.setProperty('--company-x', x + 'px');
+    }
+    align();
+    window.addEventListener('resize', align);
+    if (document.fonts) document.fonts.ready.then(align);
+  })();
+</script>
+<script src="https://code.jquery.com/jquery-3.5.1.slim.min.js" integrity="sha384-DfXdz2htPH0lsSSs5nCTpuj/zy4C+OGpamoFVy38MVBnE+IbbVYUew+OrCXaRkfj" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.0/dist/js/bootstrap.bundle.min.js" integrity="sha384-Piv4xVNRyMGpqkS2by6br4gNJ7DXjqk09RmUpJ8jgGtD7zP9yug3goQfGII0yAns" crossorigin="anonymous"></script>
+<script src="assets/js/global.js"></script>
+
+</body>
+</html>

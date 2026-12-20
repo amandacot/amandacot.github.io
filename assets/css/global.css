@@ -2,10 +2,42 @@
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:ital,wght@0,300;1,300&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Merriweather:ital,wght@0,300;1,300&display=swap"); */
 
-/* DM Sans is only used for the navbar links */
-/* opsz axis = optical sizing, so it renders like the Google Fonts preview */
-@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&display=swap");
+/* Figtree for headings, DM Sans for text, Urbanist for buttons,
+   Fraunces only for the homepage hero statement.
+   DM Sans loads with its opsz (optical size) axis so it renders like
+   the Google Fonts preview. */
+@import url("https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,300..700&family=Figtree:wght@400..700&family=Urbanist:wght@400..700&family=Fraunces:wght@500&display=swap");
+
+/* =================================
+   TYPOGRAPHY TOKENS
+   Desktop sizes are the max of each clamp(); everything scales
+   down smoothly on smaller screens.
+================================= */
 :root {
+  --font-heading: 'Figtree', sans-serif;
+  --font-body: 'DM Sans', sans-serif;
+
+  --fs-hero:        clamp(2.25rem, 1.6rem + 2.4vw, 3rem);       /* 48px */
+  --fs-page-title:  clamp(2rem, 1.6rem + 1.6vw, 45px);          /* 45px */
+  --fs-section:     clamp(1.625rem, 1.35rem + 1.1vw, 2rem);     /* 32px */
+  --fs-card:        clamp(1.375rem, 1.15rem + 0.9vw, 1.75rem);  /* 28px */
+  --fs-subheading:  1.25rem;                                    /* 20px */
+  --fs-lead:        clamp(1.0625rem, 0.95rem + 0.5vw, 1.25rem); /* 20px intro under a title */
+  --fs-shot-title:  1.0625rem;                                  /* 17px */
+  --fs-body:        1rem;                                       /* 16px */
+  --fs-support:     0.9375rem;                                  /* 15px */
+  --fs-caption:     1rem;                                       /* 16px */
+  --fs-label:       0.9375rem;                                  /* 15px */
+  --fs-nav:         1.125rem;                                   /* 18px */
+
+  --lh-body: 1.65;
+  --lh-heading: 1.25;
+  --ls-label: 0.06em;
+
+  --color-heading: #2A2930;
+  --color-body: #605F5F;
+  --color-accent: #664A8C;
+
   /* --background-color: #5A4D93; */
    --background-color: #B7A3CC;
   
@@ -386,16 +418,17 @@
 
 .project-caption h3 {
   text-align: left;
-  font-family: 'Figtree', sans-serif;
-  font-size: 28px;
+  font-family: var(--font-heading);
+  font-size: clamp(1.25rem, 1.1rem + 0.65vw, 1.5rem);
+  font-weight: 600;
   margin-bottom: 5px;
-  color: #664A8C;
+  color: var(--color-accent);
 }
 
 .project-caption p {
-  font-family: 'Urbanist', sans-serif;
-  font-size: 16px;
-  color: var(--nav-color);
+  font-family: var(--font-body);
+  font-size: var(--fs-caption);
+  color: var(--color-body);
 }
 
 /* RESPONSIVE */
@@ -705,11 +738,12 @@ header {
 }
 
 /* Navigation links */
+/* Nav links use the system Helvetica look (not DM Sans) */
 .navbar-nav .nav-link {
   color: var(--nav-color-opaque) !important;
-  font-family: 'DM Sans', sans-serif;
+  font-family: Helvetica, Arial, sans-serif;
   font-weight: 400 !important;
-  font-size: 18px;
+  font-size: var(--fs-nav);
 }
 
 
@@ -942,20 +976,7 @@ header {
   transform: translateY(-4px);
   transition: transform 0.25s ease;  
 }
-.xp-meta{
-  font-family: 'Urbanist', sans-serif;
-}
-
-span{
-  font-family: 'Urbanist', sans-serif;
-}
-
-/* Navbar link text is inside spans, so override the rule above
-   for the navbar only */
-.navbar-nav .nav-link span,
-.navbar-icons a span {
-  font-family: 'DM Sans', sans-serif;
-}
+/* Spans inherit their parent's font (no global span rule) */
 
 
 #projects:hover{
@@ -988,7 +1009,6 @@ html {
   max-width: 56ch;
   margin-top: 20px;
   margin-bottom: 20px;
-  font-family: 'Urbanist', sans-serif;
 }
 
 /* Photo on the right, larger, clean framing */
@@ -1241,7 +1261,16 @@ html {
   text-decoration:none;
   font-weight:600; font-size:.95rem; transition:all .2s ease;
   box-shadow:0 3px 2px rgba(0,0,0,.05);
-  font-family: 'urbanist', sans-serif;
+  font-family: 'Urbanist', sans-serif;
+}
+
+/* All other buttons use Urbanist too. Anything inside the navbar is
+   left alone (nav links use Helvetica). Specificity is kept at the
+   level of a plain element/class, so component-specific fonts such
+   as the Last Dinner Party's Georgia button artwork still win. */
+button:where(:not(.navbar *)),
+.btn:where(:not(.navbar *)) {
+  font-family: 'Urbanist', sans-serif;
 }
 .btn-pill:hover,.btn-pill:focus-visible{
   background:#664A8C; 
@@ -1308,18 +1337,37 @@ body {
     body a:hover {
       color: var(--foreground-accent); }
 
-/* Site-wide fonts: Figtree for headings, Urbanist for all other text */
+/* Site-wide fonts: Figtree for headings, DM Sans for all other text */
 
-h1, h2, h3, h4, h5, h6 {
-font-family: 'Figtree', sans-serif;
-color: #2A2930;
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  font-weight: 300;
+  line-height: var(--lh-body);
 }
 
-p, ul {
-  font-family: 'dm sans', sans-serif;
-  color: #605F5F;
-  font-size: 17px; 
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-heading);
+  line-height: var(--lh-heading);
+  color: var(--color-heading);
+}
+
+/* Default sizes; component classes (e.g. .redesign-item h3,
+   .button-example h3) still set their own */
+h3 {
+  font-size: 19px;
+}
+
+h4 {
+  font-size: 15px;
+}
+
+p, ul, ol {
+  font-family: var(--font-body);
+  color: var(--color-body);
+  font-size: var(--fs-body);
   font-weight: 300;
+  line-height: var(--lh-body);
 }
   p.centered-paragraph, ul.centered-paragraph {
     text-align: center;
@@ -1394,8 +1442,9 @@ h1, h2, h3 {
   }
 
   .navbar-icons a {
-    font-family: 'DM Sans', sans-serif;
+    font-family: Helvetica, Arial, sans-serif;
     font-size: 16px;
+    font-weight: 400;
     color: #2C2C2C;
     text-decoration: none;
   }
@@ -1732,4 +1781,163 @@ margin-top: 5%;
 }
 
 
+/* =================================================================
+   TYPE HIERARCHY
+   Shared by every page. Page <style> blocks no longer set fonts,
+   sizes or weights for these classes, so change them here.
+================================================================= */
+
+/* ---------- Homepage ---------- */
+
+.homepage-hero h1 {
+  font-family: 'Fraunces', serif;
+  font-size: var(--fs-hero);
+  font-weight: 500;
+  letter-spacing: -0.02em;
+  line-height: 1.2;
+}
+
+.selected-work-header h2,
+.footer-contact h2 {
+  font-size: var(--fs-section);
+}
+
+/* ---------- Project page header ---------- */
+
+.case-header h1 {
+  font-size: var(--fs-page-title);
+  line-height: 1.2;
+  color: var(--color-heading);
+}
+
+.case-subtitle {
+  font-size: var(--fs-lead);
+  line-height: var(--lh-body);
+  color: var(--color-body);
+}
+
+/* Project metadata: ROLE / COMPANY / TIMELINE / TOOLS */
+.case-details span {
+  font-family: var(--font-body);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.case-details p {
+  font-size: 15px;
+  color: var(--color-body);
+}
+
+/* Case study narrative: BACKGROUND / CHALLENGE / SOLUTION ... */
+.case-section h2 {
+  font-family: var(--font-body);
+  font-size: 17px;
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.case-content p {
+  font-size: 17px;
+  line-height: var(--lh-body);
+  color: var(--color-body);
+}
+
+/* ---------- Major section headings (e.g. "The Redesign") ---------- */
+
+.case-heading {
+  font-size: var(--fs-section);
+  font-weight: 600;
+  color: var(--color-heading);
+}
+
+.case-intro {
+  font-size: var(--fs-body);
+  color: var(--color-body);
+}
+
+.redesign-item h3 {
+  font-size: var(--fs-subheading);
+  color: var(--color-heading);
+}
+
+/* ---------- Feature cards (.showcase) ---------- */
+
+.showcase h2 {
+  margin: 0 0 12px;                 /* heading -> intro: 12px */
+  font-size: var(--fs-card);
+  font-weight: 600;
+  text-align: left;
+  color: var(--color-heading);
+}
+
+.showcase-description {
+  margin: 0 0 24px;                 /* intro -> gallery: 24px */
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-body);
+}
+
+.button-comparison {
+  gap: 24px;                        /* gallery columns: 24px */
+  margin-bottom: 32px;              /* gallery -> divider: 32px */
+}
+
+/* Screenshot titles */
+.button-example h3,
+.button-example h4,
+.footer-shot h3 {
+  margin: 0 0 12px;                 /* title -> screenshot: 12px */
+  font-family: var(--font-body);
+  font-size: var(--fs-shot-title);
+  line-height: 1.4;
+  text-align: left;
+  color: var(--color-heading);
+}
+
+.shot-caption,
+.code-note {
+  font-size: var(--fs-caption);
+  line-height: 1.6;
+  color: var(--color-body);
+}
+
+/* Design Rationale / Implementation Details */
+.implementation-note {
+  padding-top: 24px;                /* divider -> heading: 24px */
+}
+
+.implementation-note h3 {
+  margin: 0 0 12px;                 /* heading -> paragraph: 12px */
+  font-size: var(--fs-subheading);
+  font-weight: 600;
+  text-align: left;
+  color: #000000;
+}
+
+.implementation-note p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  color: var(--color-body);
+}
+
+/* Table headers use the uppercase label style */
+.change-table th {
+  font-family: var(--font-body);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--color-accent);
+}
+
+.change-table td {
+  font-size: var(--fs-support);
+}
 

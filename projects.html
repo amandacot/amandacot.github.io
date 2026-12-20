@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="assets/css/global.css">
   <link rel="stylesheet" href="assets/css/projects.css">
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
   <title>All Projects | Amanda Cotumaccio</title>
@@ -33,17 +32,14 @@
 
   .all-header h1 {
     margin: 0;
-    font-family: 'Figtree', sans-serif;
-    font-size: clamp(34px, 4vw, 46px);
-    font-weight: 500;
+    font-size: var(--fs-page-title);
+    line-height: 1.2;
     text-align: left;
-    color: #2A2930;
   }
 
   .all-header p {
-    margin: 10px 0 0;
-    font-size: 18px;
-    color: #605F5F;
+    margin: 12px 0 0;
+    font-size: var(--fs-lead);
   }
 
   .all-grid {
@@ -120,22 +116,19 @@
     margin: 0;
     font-family: 'Figtree', sans-serif;
     font-size: 22px;
-    font-weight: 600;
     text-align: left;
     color: #664A8C;
   }
 
   .all-card-meta {
     margin: 4px 0 0;
-    font-size: 14px;
-    color: #2A2930;
+    font-size: var(--fs-caption);
+    color: var(--color-heading);
   }
 
   .all-card-desc {
     margin: 12px 0 18px;
-    font-size: 15px;
-    line-height: 1.6;
-    color: #605F5F;
+    font-size: var(--fs-support);
   }
 
   .all-card-tags {
@@ -153,7 +146,6 @@
     background: #EFEAF6;
     color: #664A8C;
     font-size: 12.5px;
-    font-weight: 600;
   }
 
   @media (max-width: 980px) {
@@ -194,14 +186,14 @@
     
           <li class="nav-item">
             <a class="nav-link" href="projects.html">
-              <span style="font-family: 'dm-sans', sans-serif;">Projects</span>
+              <span>Projects</span>
           </a>
           </li>
     
           <li class="nav-item">
             <a class="nav-link" href="about.html">
               
-              <span style="font-family: 'dm-sans', sans-serif;">About</span>
+              <span>About</span>
           
           </a>
           </li>
@@ -211,7 +203,7 @@
              class="nav-link"
              target="_blank"
              rel="noopener noreferrer">
-               <span style="font-family: 'dm-sans', sans-serif;">Resume ↗&#xfe0e;</span>
+               <span>Resume ↗&#xfe0e;</span>
             </a>
           </li>
     
@@ -224,7 +216,7 @@
            rel="noopener"
            aria-label="LinkedIn">
           <img src="images/linkedin.png" alt="">
-           <span class="linkedin-text" style="font-family: 'dm-sans', sans-serif;">LinkedIn ↗&#xfe0e;</span>
+           <span class="linkedin-text">LinkedIn ↗&#xfe0e;</span>
         </a>
     
       </div>

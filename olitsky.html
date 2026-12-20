@@ -35,7 +35,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <title>Olitsky Resource Guide | Amanda Cotumaccio</title>
@@ -62,12 +61,8 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: 'Urbanist', sans-serif;
 }
 
-h1, h2, h3 {
-  font-family: 'Figtree', sans-serif;
-}
 
 .case-container {
   width: 90%;
@@ -84,15 +79,8 @@ h1, h2, h3 {
   padding: 3% 0 20px;
 }
 
-.case-header h1 {
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.15;
-}
 
 .case-subtitle {
-  font-size: 20px;
-  line-height: 1.7;
-  color: var(--muted);
   margin-top: 15px;
 }
 
@@ -226,12 +214,7 @@ a.site-banner-img:hover img {
 
 .case-details span {
   display: block;
-  font-family: 'Figtree', sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
   margin-bottom: 8px;
-  font-weight: 600;
 }
 
 .case-details > div {
@@ -271,15 +254,9 @@ a.site-banner-img:hover img {
   /* matches .case-details span */
   margin-top: 0;
   margin-right: 0;
-  font-family: 'Figtree', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--accent);
   text-align: left;
   display: block;
   margin-bottom: 8px;
-  letter-spacing: 0.08em;
 }
 
 .case-content {
@@ -288,10 +265,6 @@ a.site-banner-img:hover img {
 
 .case-content p {
   margin: 0 0 20px;
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.8;
-  color: var(--muted);
 }
 
 .case-content p:last-child {
@@ -313,26 +286,15 @@ a.site-banner-img:hover img {
 }
 
 .showcase h2 {
-  font-size: 28px;
-  font-weight: 600;
   text-align: left;
-  margin: 0 0 10px;
 }
 
-.showcase-description {
-  margin: 0 0 30px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--muted);
-}
 
 /* Side-by-side screenshots (same grid as the button comparison) */
 
 .button-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  margin-bottom: 35px;
 }
 
 /* One screenshot per row, for images that need the full card width */
@@ -346,10 +308,7 @@ a.site-banner-img:hover img {
 
 .button-example h3,
 .button-example h4 {
-  font-size: 17px;
-  font-weight: 600;
   text-align: left;
-  margin: 0 0 12px;
 }
 
 /* Screenshot frame (same as the Tye Tribbett footer screenshots) */
@@ -368,20 +327,17 @@ a.site-banner-img:hover img {
   border-radius: 8px;
 }
 
-/* Side-by-side screenshots share one shape so each pair lines up
-   evenly; the top of each screenshot stays visible. Set
+/* Side-by-side screenshots: each image box is a white wrapper of the
+   same size as the others in its row, inset by the beige frame's
+   15px padding. The screenshot is shown whole (never cropped or
+   stretched) and centered, and any leftover space is white so it
+   blends with the screenshot's own white background. Set
    --shot-ratio on a row to give that row a different shape. */
 
 .button-comparison:not(.is-stacked):not(.is-centered) .button-example figure img {
   aspect-ratio: var(--shot-ratio, 4 / 3);
-  object-fit: cover;
-  object-position: top;
-}
-
-/* Shows the whole screenshot instead of cropping it (for images
-   much wider or taller than the rest of their row) */
-.button-comparison .button-example figure img.shot-contain {
   object-fit: contain;
+  object-position: center;
   background: var(--white);
 }
 
@@ -411,28 +367,19 @@ a.site-banner-img:hover img {
 /* Caption under a screenshot */
 .shot-caption {
   margin: 12px 0 0;
-  font-size: 15px;
-  line-height: 1.7;
-  color: var(--muted);
 }
 
 /* Design rationale / implementation details */
 
 .implementation-note {
   border-top: 1px solid var(--line);
-  padding-top: 25px;
 }
 
 .implementation-note h3 {
-  margin: 0 0 12px;
-  font-size: 19px;
   text-align: left;
 }
 
 .implementation-note p {
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--muted);
   margin: 0;
 }
 
@@ -441,6 +388,54 @@ code {
   padding: 2px 6px;
   border-radius: 5px;
   color: var(--accent);
+}
+
+/* Selectable code blocks (Accessibility section). Colors follow the
+   VS Code Dark+ theme used in the original screenshots. */
+.code-block {
+  width: 100%;
+  margin: 0;
+  padding: 16px;
+  border-radius: 8px;
+  background: #1E1E1E;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 14px;
+  line-height: 1.6;
+  color: #D4D4D4;
+  white-space: pre;
+}
+
+.code-block code {
+  padding: 0;
+  border-radius: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+.code-block:focus-visible {
+  outline: 3px solid #765a94;
+  outline-offset: 3px;
+}
+
+.tok-keyword  { color: #569CD6; }
+.tok-tag      { color: #569CD6; }
+.tok-string   { color: #CE9178; }
+.tok-prop,
+.tok-attr     { color: #9CDCFE; }
+.tok-number   { color: #B5CEA8; }
+.tok-selector { color: #D7BA7D; }
+.tok-punct    { color: #808080; }
+.tok-bracket1 { color: #FFD700; }
+.tok-bracket2 { color: #DA70D6; }
+
+/* Nested labels under "Visible Keyboard Focus Indicators (CSS)" */
+.button-example h4.code-sublabel {
+  font-family: 'DM Sans', sans-serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: #605F5F;
 }
 
 
@@ -501,9 +496,6 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .case-content p {
-    font-size: 16px;
-  }
 }
 
 </style>
@@ -547,13 +539,13 @@ code {
     
             <li class="nav-item">
               <a class="nav-link" href="projects.html">
-                <span style="font-family: 'dm-sans', sans-serif;">Projects</span>
+                <span>Projects</span>
               </a>
             </li>
     
             <li class="nav-item">
               <a class="nav-link" href="about.html">
-                <span style="font-family: 'dm-sans', sans-serif;">About</span>
+                <span>About</span>
               </a>
             </li>
     
@@ -564,7 +556,7 @@ code {
                 target="_blank"
                 rel="noopener noreferrer">
     
-                <span style="font-family: 'dm-sans', sans-serif;">Resume ↗&#xfe0e;</span>
+                <span>Resume ↗&#xfe0e;</span>
     
               </a>
             </li>
@@ -585,7 +577,7 @@ code {
                 class="linkedin-icon"
                 alt="">
     
-              <span class="linkedin-text" style="font-family: 'dm-sans', sans-serif;">
+              <span class="linkedin-text">
                 LinkedIn ↗&#xfe0e;
               </span>
     
@@ -861,7 +853,7 @@ code {
       <div class="button-example">
         <h3>Homepage - Browse by Need</h3>
         <figure>
-          <img class="shot-contain" src="images/Browse-by-need.png"
+          <img src="images/Browse-by-need.png"
                alt="Browse by need section with six categories, such as Classes and studying and Feelings, stress and mental health, each with an example of what a student might say">
         </figure>
       </div>
@@ -977,7 +969,7 @@ code {
       <div class="button-example">
         <h3>Copyable Email Template</h3>
         <figure>
-          <img class="shot-contain" src="images/Email%20Template.png"
+          <img src="images/Email%20Template.png"
                alt="Rather send an email? panel with Write this email and Copy message buttons above a pre-written email asking about academic accommodations">
         </figure>
       </div>
@@ -1025,8 +1017,12 @@ code {
       <div class="button-example">
         <h3>Accessible Dynamic Components (JavaScript)</h3>
         <figure>
-          <img src="images/code-1.png"
-               alt="JavaScript that creates a save button with type button, aria-pressed set to false, a bookmark icon, a visible Save label, and a screen-reader-only label with the resource title">
+          <pre class="code-block" tabindex="0" aria-label="JavaScript code that creates an accessible save button"><code class="language-js"><span class="tok-keyword">const</span> save = el<span class="tok-bracket1">(</span><span class="tok-string">&quot;button&quot;</span>, <span class="tok-string">&quot;save-btn save-btn--dark&quot;</span><span class="tok-bracket1">)</span>;
+save.type = <span class="tok-string">&quot;button&quot;</span>;
+save.dataset.saveResource = resource.id;
+save.setAttribute<span class="tok-bracket1">(</span><span class="tok-string">&quot;aria-pressed&quot;</span>, <span class="tok-string">&quot;false&quot;</span><span class="tok-bracket1">)</span>;
+save.append<span class="tok-bracket1">(</span>icon<span class="tok-bracket2">(</span><span class="tok-string">&quot;icon-bookmark&quot;</span><span class="tok-bracket2">)</span>, el<span class="tok-bracket2">(</span><span class="tok-string">&quot;span&quot;</span>, <span class="tok-string">&quot;save-btn__label&quot;</span>, <span class="tok-string">&quot;Save&quot;</span><span class="tok-bracket2">)</span><span class="tok-bracket1">)</span>;
+save.append<span class="tok-bracket1">(</span>el<span class="tok-bracket2">(</span><span class="tok-string">&quot;span&quot;</span>, <span class="tok-string">&quot;sr-only&quot;</span>, <span class="tok-string">&quot; &quot;</span> + resource.title<span class="tok-bracket2">)</span><span class="tok-bracket1">)</span>;</code></pre>
         </figure>
         <p class="shot-caption">
           Dynamically generated resource cards include native buttons,
@@ -1042,15 +1038,17 @@ code {
         <div class="button-comparison is-centered">
 
           <div class="button-example">
-            <h4>CSS Implementation</h4>
+            <h4 class="code-sublabel">CSS Implementation</h4>
             <figure>
-              <img src="images/code-2.png"
-                   alt="CSS rule giving filter buttons a 3 pixel solid gold outline with a 3 pixel offset when they receive focus-visible">
+              <pre class="code-block" tabindex="0" aria-label="CSS code for the filter button focus-visible outline"><code class="language-css"><span class="tok-selector">.filter-btn:focus-visible</span> <span class="tok-bracket1">{</span>
+  <span class="tok-prop">outline</span>: <span class="tok-number">3px</span> solid var<span class="tok-bracket2">(</span><span class="tok-prop">--color-accent-gold</span><span class="tok-bracket2">)</span>;
+  <span class="tok-prop">outline-offset</span>: <span class="tok-number">3px</span>;
+<span class="tok-bracket1">}</span></code></pre>
             </figure>
           </div>
 
           <div class="button-example">
-            <h4>Resulting Keyboard Focus State</h4>
+            <h4 class="code-sublabel">Resulting Keyboard Focus State</h4>
             <figure>
               <img src="images/filter-button-focus-visible.png" width="246"
                    alt="The Group filter button with a gold outline drawn around it, showing it has keyboard focus">
@@ -1070,8 +1068,10 @@ code {
       <div class="button-example">
         <h3>Accessible Bookmark Buttons (HTML)</h3>
         <figure>
-          <img src="images/code-3.png"
-               alt="HTML for a bookmark button with aria-pressed, a descriptive aria-label, and an SVG icon hidden from screen readers">
+          <pre class="code-block" tabindex="0" aria-label="HTML code for an accessible bookmark button"><code class="language-html"><span class="tok-punct">&lt;</span><span class="tok-tag">button</span> <span class="tok-attr">class</span>=<span class="tok-string">&quot;bookmark-btn&quot;</span> <span class="tok-attr">type</span>=<span class="tok-string">&quot;button&quot;</span> <span class="tok-attr">aria-pressed</span>=<span class="tok-string">&quot;false&quot;</span>
+<span class="tok-attr">aria-label</span>=<span class="tok-string">&quot;Save Supplemental Instruction&quot;</span><span class="tok-punct">&gt;</span>
+  <span class="tok-punct">&lt;</span><span class="tok-tag">svg</span> <span class="tok-attr">aria-hidden</span>=<span class="tok-string">&quot;true&quot;</span> <span class="tok-attr">focusable</span>=<span class="tok-string">&quot;false&quot;</span><span class="tok-punct">&gt;&lt;</span><span class="tok-tag">use</span> <span class="tok-attr">href</span>=<span class="tok-string">&quot;#icon-bookmark&quot;</span><span class="tok-punct">/&gt;&lt;/</span><span class="tok-tag">svg</span><span class="tok-punct">&gt;</span>
+<span class="tok-punct">&lt;/</span><span class="tok-tag">button</span><span class="tok-punct">&gt;</span></code></pre>
         </figure>
         <p class="shot-caption">
           Used descriptive ARIA labels, toggle state attributes, and

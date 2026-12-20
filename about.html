@@ -11,7 +11,6 @@
   <link rel="stylesheet" href="assets/css/global.css">
   <link rel="stylesheet" href="assets/css/umg.css">
   <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
-  <link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
   <link rel="icon" type="image/png" href="images/favicon.png">
   <title>About | Amanda Cotumaccio</title>
 </head>
@@ -80,10 +79,8 @@
 }
 
 .about-details-box h2 {
-  font-family: 'Figtree', sans-serif;
-  font-size: 24px;
-  font-weight: 500;
-  color: #2A2930;
+  font-size: var(--fs-card);
+  font-weight: 700;
   margin: 0 0 18px;
   text-align: left;
 }
@@ -111,30 +108,24 @@
 
 /* Company or university name */
 .experience-entry h3 {
-  font-family: 'Figtree', sans-serif;
-  font-size: 18px;
-  font-weight: 500;
-  color: #2A2930;
+  font-size: var(--fs-subheading);
+  font-weight: 600;
   text-align:left;
-  line-height: 1.3;
   margin: 0 0 0;
 }
 
 /* Job title or degree */
 .experience-entry p {
-  font-family: 'Urbanist', sans-serif;
-  font-size: 16px;
-  font-weight: 400;
-  color: #605F5F;
-  line-height: 1.3;
+  font-size: var(--fs-support);
+  line-height: 1.4;
 }
 
 /* Right side: year */
 .experience-year {
-  font-family: 'Urbanist', sans-serif;
-  font-size: 16px;
-  font-weight: 500;
-  color: #664A8C;
+  font-size: var(--fs-label);
+  font-weight: 600;
+  letter-spacing: var(--ls-label);
+  color: var(--color-accent);
   white-space: nowrap;
   text-align: right;
   padding-top: 3px;
@@ -183,25 +174,12 @@
   }
 
   .about-details-box h2 {
-    font-size: 28px;
     margin-bottom: 25px;
   }
 
   .experience-entry {
     gap: 20%;
     margin-bottom: 25px;
-  }
-
-  .experience-entry h3 {
-    font-size: 17px;
-  }
-
-  .experience-entry p {
-    font-size: 15px;
-  }
-
-  .experience-year {
-    font-size: 13px;
   }
 }
 
@@ -232,14 +210,14 @@
       
             <li class="nav-item">
               <a class="nav-link" href="projects.html">
-                <span style="font-family: 'dm-sans', sans-serif;">Projects</span>
+                <span>Projects</span>
             </a>
             </li>
       
             <li class="nav-item">
               <a class="nav-link" href="about.html">
                 
-                <span style="font-family: 'dm-sans', sans-serif;">About</span>
+                <span>About</span>
             
             </a>
             </li>
@@ -249,7 +227,7 @@
                class="nav-link"
                target="_blank"
                rel="noopener noreferrer">
-               <span style="font-family: 'dm-sans', sans-serif;">Resume ↗&#xfe0e;</span>
+               <span>Resume ↗&#xfe0e;</span>
             </a>
           </li>
     
@@ -262,7 +240,7 @@
            rel="noopener"
            aria-label="LinkedIn">
           <img src="images/linkedin.png" alt="">
-           <span class="linkedin-text" style="font-family: 'dm-sans', sans-serif;">LinkedIn ↗&#xfe0e;</span>
+           <span class="linkedin-text">LinkedIn ↗&#xfe0e;</span>
         </a>
     
       </div>
@@ -293,7 +271,7 @@
     <section id="about" class="about-layout">
         <!-- Left: text -->
         <div class="about-copy">
-          <h2 style="text-align:left; font-size:34px; margin-top:0px; padding-bottom:20px;">About Me</h2>
+          <h2 style="text-align:left; font-size:var(--fs-page-title); font-weight:700; margin-top:0px; padding-bottom:20px;">About Me</h2>
           <p class="descriptions">
             Hi! I’m Amanda Cotumaccio, and I’m currently pursuing a Master’s in Human-Computer 
             Interaction at Carnegie Mellon University. With a background in computer science and 

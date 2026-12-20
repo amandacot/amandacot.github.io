@@ -36,7 +36,6 @@
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Urbanist:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:ital,wght@0,300..900;1,300..900&family=Staatliches&display=swap" rel="stylesheet">
 <link rel="icon" type="image/png" href="images/favicon.png">
 <style>
@@ -67,12 +66,8 @@ body {
   margin: 0;
   background: var(--background);
   color: var(--text);
-  font-family: 'Urbanist', sans-serif;
 }
 
-h1, h2, h3 {
-  font-family: 'Figtree', sans-serif;
-}
 
 .case-container {
   width: 90%;
@@ -107,14 +102,9 @@ h1, h2, h3 {
 36px - Minimum size
 4vw	— 4% of the browser viewport's width.
 52px - Max size*/
-  font-size: clamp(36px, 4vw, 52px);
-  line-height: 1.15;
 }
 
 .case-subtitle {
-  font-size: 20px;
-  line-height: 1.7;
-  color: var(--muted);
   margin-top: 15px;
 }
 
@@ -383,12 +373,7 @@ a.site-banner-img:hover img {
 
 .case-details span {
   display: block;
-  font-family: 'Figtree', sans-serif;
-  font-size: 15px;
-  letter-spacing: 0.08em;
-  color: var(--accent);
   margin-bottom: 8px;
-  font-weight: 600;
 }
 
 .case-details > div {
@@ -430,15 +415,9 @@ a.site-banner-img:hover img {
   /* matches .case-details span */
   margin-top: 0;
   margin-right: 0;
-  font-family: 'Figtree', sans-serif;
-  font-size: 17px;
-  font-weight: 600;
-  line-height: 1.5;
-  color: var(--accent);
   text-align: left;
   display: block;
   margin-bottom: 8px;
-  letter-spacing: 0.08em;
 }
 
 .case-content {
@@ -447,10 +426,6 @@ a.site-banner-img:hover img {
 
 .case-content p {
   margin: 0 0 20px;
-  font-size: 17px;
-  font-weight: 300;
-  line-height: 1.8;
-  color: var(--muted);
 }
 
 .case-content p:last-child {
@@ -471,33 +446,17 @@ a.site-banner-img:hover img {
 }
 
 .showcase h2 {
-  font-size: 28px;
-  font-weight: 600;
   text-align: left;
-  margin: 0 0 10px;
 }
 
-.showcase-description {
-  margin: 0 0 30px;
-  font-size: 16px;
-  line-height: 1.7;
-  color: var(--muted);
-}
 
 /* Default and hover examples */
 
 .button-comparison {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 25px;
-  margin-bottom: 35px;
 }
 
-.button-example h3 {
-  font-size: 17px;
-  font-weight: 600;
-  margin: 0 0 12px;
-}
 
 .button-preview {
   min-height: 210px;
@@ -549,18 +508,10 @@ a.site-banner-img:hover img {
 
 .implementation-note {
   border-top: 1px solid var(--line);
-  padding-top: 25px;
 }
 
-.implementation-note h3 {
-  margin: 0 0 12px;
-  font-size: 19px;
-}
 
 .implementation-note p {
-  font-size: 16px;
-  line-height: 1.75;
-  color: var(--muted);
   margin: 0;
 }
 
@@ -635,9 +586,6 @@ code {
     grid-template-columns: 1fr;
   }
 
-  .case-content p {
-    font-size: 16px;
-  }
 }
 
 </style>
@@ -681,13 +629,13 @@ code {
     
             <li class="nav-item">
               <a class="nav-link" href="projects.html">
-                <span style="font-family: 'dm-sans', sans-serif;">Projects</span>
+                <span>Projects</span>
               </a>
             </li>
     
             <li class="nav-item">
               <a class="nav-link" href="about.html">
-                <span style="font-family: 'dm-sans', sans-serif;">About</span>
+                <span>About</span>
               </a>
             </li>
     
@@ -698,7 +646,7 @@ code {
                 target="_blank"
                 rel="noopener noreferrer">
     
-                <span style="font-family: 'dm-sans', sans-serif;">Resume ↗&#xfe0e;</span>
+                <span>Resume ↗&#xfe0e;</span>
     
               </a>
             </li>
@@ -719,7 +667,7 @@ code {
                 class="linkedin-icon"
                 alt="">
     
-              <span class="linkedin-text" style="font-family: 'dm-sans', sans-serif;">
+              <span class="linkedin-text">
                 LinkedIn ↗&#xfe0e;
               </span>
     

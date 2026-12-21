@@ -498,41 +498,124 @@ strong{
     text-align: left;
   }
 }
+/* Homepage hero: text on the left, photo on the right.
+   Side padding matches the Featured Projects grid below
+   (90% wide, max 1300px, centred) so the left edges line up. */
 .homepage-hero {
   position: relative;
   width: 100%;
-  height: 513px;
-  min-height: 0;
-  display: flex;
-  align-items: center;
-  /* Side padding matches the "Selected Work" grid below
-     (90% wide, max 1300px, centred) so the left edges line up */
-  padding: 60px max(5%, calc((100% - 1300px) / 2));
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: stretch;
+  column-gap: clamp(40px, 5.5vw, 80px);
+  padding: 80px max(5%, calc((100% - 1300px) / 2)) 48px;
   background: #F4F2ED;
-  overflow: hidden;
 }
 
-.hero-grid-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  display: block;
-  z-index: 0;
-  /* Fade the grid out toward the bottom so it blends into the page */
-  -webkit-mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-  mask-image: linear-gradient(to bottom, #000 45%, transparent 100%);
-}
-
+/* h1 at the top, buttons level with the bottom of the photo,
+   paragraph spaced evenly between them */
 .hero-content {
   position: relative;
   z-index: 1;
-  pointer-events: none;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 24px;
+  min-width: 0;
 }
 
 .homepage-hero h1 {
   text-align: left;
+  margin: 0.1em 0 0;
 }
+
+.hero-intro {
+  max-width: 600px;
+  margin: 0;
+  font-size: 20px;
+  line-height: 1.6;
+}
+
+.hero-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 28px;
+}
+
+.homepage-hero .hero-btn {
+  display: inline-block;
+  padding: 0.8rem 1.6rem;
+  border-radius: 999px;
+  background: #664A8C;
+  color: #FFFFFF;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.2;
+  text-decoration: none;
+  transition: background-color .2s ease, transform .2s ease;
+}
+
+.homepage-hero .hero-btn:hover,
+.homepage-hero .hero-btn:focus-visible {
+  background: #523A72;
+  color: #FFFFFF;
+  text-decoration: none;
+  transform: translateY(-1px);
+}
+
+.homepage-hero .hero-link {
+  color: #664A8C;
+  font-family: 'Urbanist', sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.homepage-hero .hero-link:hover,
+.homepage-hero .hero-link:focus-visible {
+  color: #523A72;
+  text-decoration: underline;
+}
+
+.hero-photo-wrap {
+  align-self: start;
+}
+
+/* Same corners and shadow as .profile-photo-lg */
+.hero-photo {
+  display: block;
+  width: clamp(260px, 30vw, 400px);
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 12px;
+  box-shadow: 0 12px 28px rgba(0,0,0,.18);
+}
+
+/* Phones: text first, then the photo */
+@media (max-width: 799.98px) {
+  .homepage-hero {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 40px;
+    padding-top: 48px;
+  }
+
+  .hero-content {
+    justify-content: flex-start;
+  }
+
+  .hero-line-break {
+    display: none;
+  }
+
+  .hero-photo {
+    width: min(400px, 100%);
+  }
+}
+
 header {
   position: sticky;
   top: 0;
@@ -1791,13 +1874,16 @@ margin-top: 5%;
 
 .homepage-hero h1 {
   font-family: 'Fraunces', serif;
-  font-size: var(--fs-hero);
+  font-size: clamp(2rem, 4.1vw, 3.375rem);   /* 54px on desktop */
   font-weight: 500;
   letter-spacing: -0.02em;
   line-height: 1.2;
 }
 
-.selected-work-header h2,
+.selected-work-header h2 {
+  font-size: clamp(1.75rem, 1.2rem + 2vw, 2.625rem);   /* 42px on desktop */
+}
+
 .footer-contact h2 {
   font-size: var(--fs-section);
 }

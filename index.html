@@ -69,6 +69,7 @@
 .selected-work-header h2 {
   margin: 0;
   text-align: left;
+  scroll-margin-top: 120px;   /* clears the sticky header */
 }
 
 .selected-work-header + .portfolio-projects {
@@ -333,11 +334,19 @@
 
 <!-- Full-width hero -->
 <section class="homepage-hero">
-  <canvas class="hero-grid-canvas" aria-hidden="true"></canvas>
-
   <div class="hero-content">
-    <p class="descriptions">Amanda Cotumaccio</p>
-    <h1>I bring a developer’s mindset to <span class="hero-emphasis">human-centered<svg class="hero-underline" aria-hidden="true" focusable="false" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M-5 12 C 70 5, 210 4, 305 10"/><path d="M12 33 C 85 27, 190 26, 262 31"/></svg></span> UX design.</h1>
+    <h1>I bring a developer’s<br class="hero-line-break"> mindset to <span class="hero-emphasis">human-centered<svg class="hero-underline" aria-hidden="true" focusable="false" viewBox="0 0 300 40" preserveAspectRatio="none"><path d="M-5 12 C 70 5, 210 4, 305 10"/><path d="M12 33 C 85 27, 190 26, 262 31"/></svg></span><br class="hero-line-break"> UX design.</h1>
+    <p class="hero-intro">Hi, I’m Amanda Cotumaccio. I’m a Master’s student in Human-Computer Interaction at Carnegie Mellon University, with a background in computer science and front-end development.</p>
+    <div class="hero-actions">
+      <a href="#featured-projects" class="hero-btn">View projects</a>
+      <a href="about.html" class="hero-link">More about me</a>
+    </div>
+  </div>
+
+  <div class="hero-photo-wrap">
+    <img class="hero-photo" src="images/amanda-cotumaccio-hero.jpg"
+         alt="Portrait of Amanda Cotumaccio smiling"
+         width="400" height="400">
   </div>
 </section>
 
@@ -346,7 +355,7 @@
 
 <!-- Portfolio Projects -->
 <div class="selected-work-header">
-  <h2>Featured Projects</h2>
+  <h2 id="featured-projects">Featured Projects</h2>
 </div>
 
 <section class="portfolio-projects">
@@ -419,42 +428,7 @@
 
  </a>
 
-  <!-- PROJECT 3: TYE TRIBBETT -->
-  <a href="tyetribbett.html" class="project-item"
-     aria-label="View Tye Tribbett project">
-
-    <div class="stage">
-
-      <!-- Laptop -->
-      <div class="laptop">
-        <div class="lid">
-          <div class="screen">
-            <img src="images/tye-desktop.png"
-                 alt="Tye Tribbett desktop storefront">
-          </div>
-        </div>
-        <div class="base"></div>
-      </div>
-
-      <!-- Phone -->
-      <div class="phone">
-        <div class="screen">
-          <img src="images/tye-mobile.png"
-               alt="Tye Tribbett mobile storefront">
-        </div>
-      </div>
-
-    </div>
-
-    <div class="project-caption">
-      <h3>Tye Tribbett</h3>
-      <p>Universal Music Group</p>
-    </div>
-
-  </a>
-
-
-  <!-- PROJECT 4: THE LAST DINNER PARTY -->
+  <!-- PROJECT 3: THE LAST DINNER PARTY -->
   <a href="lastdinnerparty.html" class="project-item"
      aria-label="View The Last Dinner Party project">
 
@@ -483,6 +457,41 @@
 
     <div class="project-caption">
       <h3>The Last Dinner Party</h3>
+      <p>Universal Music Group</p>
+    </div>
+
+  </a>
+
+
+  <!-- PROJECT 4: TYE TRIBBETT -->
+  <a href="tyetribbett.html" class="project-item"
+     aria-label="View Tye Tribbett project">
+
+    <div class="stage">
+
+      <!-- Laptop -->
+      <div class="laptop">
+        <div class="lid">
+          <div class="screen">
+            <img src="images/tye-desktop.png"
+                 alt="Tye Tribbett desktop storefront">
+          </div>
+        </div>
+        <div class="base"></div>
+      </div>
+
+      <!-- Phone -->
+      <div class="phone">
+        <div class="screen">
+          <img src="images/tye-mobile.png"
+               alt="Tye Tribbett mobile storefront">
+        </div>
+      </div>
+
+    </div>
+
+    <div class="project-caption">
+      <h3>Tye Tribbett</h3>
       <p>Universal Music Group</p>
     </div>
 

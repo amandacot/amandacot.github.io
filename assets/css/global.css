@@ -507,9 +507,13 @@ strong{
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: stretch;
-  column-gap: clamp(40px, 5.5vw, 80px);
+  /* Base gap minus the photo's right margin (below), so the text
+     column keeps its width and the h1 stays on three lines.
+     % here is the hero's content width, same as 100cqw below. */
+  column-gap: max(16px, calc(clamp(40px, 5.5vw, 80px) - (100% - 200px) / 2 * 0.1));
   padding: 80px max(5%, calc((100% - 1300px) / 2)) 48px;
   background: #F4F2ED;
+  container-type: inline-size;   /* lets the photo margin use cqw */
 }
 
 /* h1 at the top, buttons level with the bottom of the photo,
@@ -582,6 +586,11 @@ strong{
 
 .hero-photo-wrap {
   align-self: start;
+  /* Line the photo's right edge up with the right edge of the IMMA
+     mockup below. That mockup ends 10% of a project column in from the
+     grid's right edge; a column is (grid width - 200px gap) / 2, and the
+     hero's content box is the same width as the grid. */
+  margin-right: calc((100cqw - 200px) / 2 * 0.1);
 }
 
 /* Same corners and shadow as .profile-photo-lg */
@@ -595,11 +604,10 @@ strong{
   box-shadow: 0 12px 28px rgba(0,0,0,.18);
 }
 
-/* Phones: text first, then the photo */
+/* Phones: text only, the headshot is hidden */
 @media (max-width: 799.98px) {
   .homepage-hero {
     grid-template-columns: minmax(0, 1fr);
-    row-gap: 40px;
     padding-top: 48px;
   }
 
@@ -611,8 +619,8 @@ strong{
     display: none;
   }
 
-  .hero-photo {
-    width: min(400px, 100%);
+  .hero-photo-wrap {
+    display: none;
   }
 }
 
